@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hyperliquid Liquidation Price Calculator: Crypto, Stocks, Gold (343 markets)</title>
-<meta name="description" content="Free Hyperliquid liquidation price calculator for all 343 markets: BTC, ETH, NVDA, TSLA, gold, S&amp;P 500. Cross or isolated margin, official formula, today's maximum leverage.">
+<title>Hyperliquid Liquidation Price Calculator: Crypto, Stocks, Gold (346 markets)</title>
+<meta name="description" content="Free Hyperliquid liquidation price calculator for all 346 markets: BTC, ETH, NVDA, TSLA, gold, S&amp;P 500. Cross or isolated margin, official formula, today's maximum leverage.">
 <link rel="canonical" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/">
 <link rel="alternate" hreflang="en" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/">
 <link rel="alternate" hreflang="fr" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/fr/">
 <link rel="alternate" hreflang="x-default" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/">
 <meta property="og:title" content="Hyperliquid liquidation price calculator">
-<meta property="og:description" content="Free Hyperliquid liquidation price calculator for all 343 markets: BTC, ETH, NVDA, TSLA, gold, S&amp;P 500. Cross or isolated margin, official formula, today's maximum leverage.">
+<meta property="og:description" content="Free Hyperliquid liquidation price calculator for all 346 markets: BTC, ETH, NVDA, TSLA, gold, S&amp;P 500. Cross or isolated margin, official formula, today's maximum leverage.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stratidex.github.io/hyperliquid-liquidation-calculator/">
 <meta name="theme-color" content="#0B0C1A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hyperliquid liquidation price calculator","url":"https://stratidex.github.io/hyperliquid-liquidation-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","dateModified":"2026-12-23","description":"Free Hyperliquid liquidation price calculator for all 343 markets: BTC, ETH, NVDA, TSLA, gold, S&P 500. Cross or isolated margin, official formula, today's maximum leverage.","author":{"@type":"Organization","name":"StratiDex","url":"https://stratidex.io"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hyperliquid liquidation price calculator","url":"https://stratidex.github.io/hyperliquid-liquidation-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","dateModified":"2026-12-24","description":"Free Hyperliquid liquidation price calculator for all 346 markets: BTC, ETH, NVDA, TSLA, gold, S&P 500. Cross or isolated margin, official formula, today's maximum leverage.","author":{"@type":"Organization","name":"StratiDex","url":"https://stratidex.io"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the liquidation price calculated on Hyperliquid?","acceptedAnswer":{"@type":"Answer","text":"Hyperliquid liquidates a position when the equity that protects it falls below the maintenance margin, which is half of the initial margin at the maximum leverage of the market. The liquidation price is the entry price minus side × margin available ÷ position size ÷ (1 − l × side), where l is 1 ÷ (2 × maximum leverage)."}},{"@type":"Question","name":"Does leverage change the liquidation price with cross margin?","acceptedAnswer":{"@type":"Answer","text":"No. With cross margin the whole account value protects the position, so the liquidation price depends on the account value and the position size, not on the leverage you set. With isolated margin it does: the margin allocated to the position is its size divided by the leverage."}},{"@type":"Question","name":"What is the maintenance margin of stock and gold perps on Hyperliquid?","acceptedAnswer":{"@type":"Answer","text":"It follows the same rule as crypto: half of the initial margin at maximum leverage. A market with 10x maximum leverage, like NVDA, has a 5 % maintenance margin; a 20x market has 2.5 %; a 50x market has 1 %. The table on GitHub lists every market."}},{"@type":"Question","name":"Which Hyperliquid markets are isolated-margin only?","acceptedAnswer":{"@type":"Answer","text":"Some builder-deployed (HIP-3) markets and some recent listings only accept isolated margin. The calculator switches to isolated automatically for them."}}]}</script>
 <style>
 :root{--n0:#0B0C1A;--n1:#12142A;--n2:#1A1D38;--bord:rgba(200,208,235,.14);--e1:#ECEFF8;--e2:#B4BAD0;--e3:#7F86A3;--ac:#9FB4F0;--vert:#9BD3BF;--rouge:#E2A3A3;color-scheme:dark}
@@ -77,7 +77,7 @@ footer a,.prose a{color:var(--ac)}
 </header>
 <div>
   <h1>Hyperliquid liquidation price calculator</h1>
-  <p class="lead">Pick any of Hyperliquid's 343 markets — crypto, stocks, indices, gold, oil, currencies — and see where a position would be liquidated, with cross or isolated margin. The maximum leverage of every market is refreshed daily; the price is read live.</p>
+  <p class="lead">Pick any of Hyperliquid's 346 markets — crypto, stocks, indices, gold, oil, currencies — and see where a position would be liquidated, with cross or isolated margin. The maximum leverage of every market is refreshed daily; the price is read live.</p>
 </div>
 <main class="outil">
   <section class="carte" aria-label="Hyperliquid liquidation price calculator">
@@ -133,7 +133,7 @@ footer a,.prose a{color:var(--ac)}
       <a class="cta" id="cta" href="https://t.me/stratidex_bot?start=s-ghcalc" rel="noopener">Open this trade in Telegram</a>
       <p class="aide">The same market, side and leverage, prefilled in @stratidex_bot.</p>
     </div>
-    <p class="aide" id="r-date">Maximum leverage and margin modes of 23 December 2026.</p>
+    <p class="aide" id="r-date">Maximum leverage and margin modes of 24 December 2026.</p>
   </section>
 </main>
 <section class="prose">
@@ -159,7 +159,7 @@ footer a,.prose a{color:var(--ac)}
 </div>
 <script>
 (function () {
-  var UI = {"long":"Long","short":"Short","max":"max","aucun":"None","aucunAide":"No price move can liquidate this position.","paies":"you pay","recois":"you receive","vivant":"live price","instantane":"price of","isoleSeul":"This market is isolated-margin only.","cats":{"crypto":"crypto","stocks":"stock","indices":"index","commodities":"commodity","forex":"currency","pre-ipo":"pre-IPO"},"lang":"en","src":"ghcalc","data":"data/markets.json","jour":"2026-12-23"};
+  var UI = {"long":"Long","short":"Short","max":"max","aucun":"None","aucunAide":"No price move can liquidate this position.","paies":"you pay","recois":"you receive","vivant":"live price","instantane":"price of","isoleSeul":"This market is isolated-margin only.","cats":{"crypto":"crypto","stocks":"stock","indices":"index","commodities":"commodity","forex":"currency","pre-ipo":"pre-IPO"},"lang":"en","src":"ghcalc","data":"data/markets.json","jour":"2026-12-24"};
   var $ = function (id) { return document.getElementById(id); };
   var loc = UI.lang === 'fr' ? 'fr-FR' : 'en-US';
   var M = [], parCle = {}, courant = null, long = true, isole = false, touche = false, vivant = {};
