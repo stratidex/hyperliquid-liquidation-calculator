@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyperliquid Liquidation Price Calculator: Crypto, Stocks, Gold (343 markets)</title>
+<meta name="description" content="Free Hyperliquid liquidation price calculator for all 343 markets: BTC, ETH, NVDA, TSLA, gold, S&amp;P 500. Cross or isolated margin, official formula, today's maximum leverage.">
+<link rel="canonical" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/">
+<link rel="alternate" hreflang="en" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/">
+<link rel="alternate" hreflang="fr" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/fr/">
+<link rel="alternate" hreflang="x-default" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/">
+<meta property="og:title" content="Hyperliquid liquidation price calculator">
+<meta property="og:description" content="Free Hyperliquid liquidation price calculator for all 343 markets: BTC, ETH, NVDA, TSLA, gold, S&amp;P 500. Cross or isolated margin, official formula, today's maximum leverage.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stratidex.github.io/hyperliquid-liquidation-calculator/">
+<meta name="theme-color" content="#0B0C1A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hyperliquid liquidation price calculator","url":"https://stratidex.github.io/hyperliquid-liquidation-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","dateModified":"2026-12-23","description":"Free Hyperliquid liquidation price calculator for all 343 markets: BTC, ETH, NVDA, TSLA, gold, S&P 500. Cross or isolated margin, official formula, today's maximum leverage.","author":{"@type":"Organization","name":"StratiDex","url":"https://stratidex.io"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the liquidation price calculated on Hyperliquid?","acceptedAnswer":{"@type":"Answer","text":"Hyperliquid liquidates a position when the equity that protects it falls below the maintenance margin, which is half of the initial margin at the maximum leverage of the market. The liquidation price is the entry price minus side × margin available ÷ position size ÷ (1 − l × side), where l is 1 ÷ (2 × maximum leverage)."}},{"@type":"Question","name":"Does leverage change the liquidation price with cross margin?","acceptedAnswer":{"@type":"Answer","text":"No. With cross margin the whole account value protects the position, so the liquidation price depends on the account value and the position size, not on the leverage you set. With isolated margin it does: the margin allocated to the position is its size divided by the leverage."}},{"@type":"Question","name":"What is the maintenance margin of stock and gold perps on Hyperliquid?","acceptedAnswer":{"@type":"Answer","text":"It follows the same rule as crypto: half of the initial margin at maximum leverage. A market with 10x maximum leverage, like NVDA, has a 5 % maintenance margin; a 20x market has 2.5 %; a 50x market has 1 %. The table on GitHub lists every market."}},{"@type":"Question","name":"Which Hyperliquid markets are isolated-margin only?","acceptedAnswer":{"@type":"Answer","text":"Some builder-deployed (HIP-3) markets and some recent listings only accept isolated margin. The calculator switches to isolated automatically for them."}}]}</script>
+<style>
+:root{--n0:#0B0C1A;--n1:#12142A;--n2:#1A1D38;--bord:rgba(200,208,235,.14);--e1:#ECEFF8;--e2:#B4BAD0;--e3:#7F86A3;--ac:#9FB4F0;--vert:#9BD3BF;--rouge:#E2A3A3;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--n0)}
+body{margin:0;background:var(--n0);color:var(--e1);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.marque{font:600 20px/1 "Fraunces",Georgia,serif;color:var(--e1);text-decoration:none;letter-spacing:.01em}
+.langue{color:var(--e2);font-size:14px;text-decoration:none;border:1px solid var(--bord);border-radius:999px;padding:8px 16px;display:inline-flex;align-items:center;min-height:44px}
+.langue:hover,.langue:focus-visible{color:var(--e1);border-color:var(--ac)}
+h1{font:600 clamp(28px,5vw,42px)/1.12 "Fraunces",Georgia,serif;margin:0;text-wrap:balance}
+h2{font:600 22px/1.2 "Fraunces",Georgia,serif;margin:0 0 12px;text-wrap:balance;color:var(--e1)}
+.lead{color:var(--e2);max-width:68ch;margin:12px 0 0}
+.outil{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+@media (max-width:820px){.outil{grid-template-columns:minmax(0,1fr)}}
+.carte{background:var(--n1);border:1px solid var(--bord);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+label,.etq{display:block;font-size:13px;color:var(--e2);letter-spacing:.02em;margin-bottom:6px}
+input[type=text],input[type=number]{width:100%;background:var(--n0);color:var(--e1);border:1px solid var(--bord);border-radius:8px;padding:12px 14px;font:500 16px/1.2 "IBM Plex Mono",ui-monospace,Menlo,monospace;min-height:46px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choix button{background:var(--n0);color:var(--e2);border:1px solid var(--bord);border-radius:8px;min-height:46px;font:500 15px/1.2 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;padding:10px}
+.choix button[aria-pressed=true]{color:var(--n0);background:var(--ac);border-color:var(--ac)}
+.choix button.vert[aria-pressed=true]{background:var(--vert);border-color:var(--vert)}
+.choix button.rouge[aria-pressed=true]{background:var(--rouge);border-color:var(--rouge)}
+.choix button:disabled{opacity:.45;cursor:not-allowed}
+input[type=range]{width:100%;accent-color:var(--ac);min-height:32px}
+.ligne-levier{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;align-items:center}
+.aide{font-size:13px;color:var(--e3);margin:6px 0 0}
+.fiche{font-size:14px;color:var(--e2);margin:6px 0 0;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.grand{font:500 clamp(30px,6vw,44px)/1.05 "IBM Plex Mono",ui-monospace,monospace;color:var(--e1);overflow-wrap:anywhere}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;font-size:15px}
+dt{color:var(--e2)}
+dd{margin:0;text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.plus{color:var(--vert)}.moins{color:var(--rouge)}
+.cta{display:block;text-align:center;background:var(--ac);color:var(--n0);font-weight:600;text-decoration:none;border-radius:10px;padding:14px 18px;min-height:48px}
+.cta:hover{filter:brightness(1.08)}
+.prose{max-width:70ch;color:var(--e2)}
+.prose p{margin:0 0 12px}
+pre{background:var(--n1);border:1px solid var(--bord);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px/1.5 "IBM Plex Mono",ui-monospace,monospace;color:var(--e1);margin:0 0 12px}
+details{border-top:1px solid var(--bord);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--bord)}
+summary{cursor:pointer;font-weight:500;color:var(--e1)}
+details p{margin:10px 0 0;color:var(--e2);max-width:70ch}
+footer{color:var(--e3);font-size:14px;display:flex;flex-direction:column;gap:10px}
+footer a,.prose a{color:var(--ac)}
+.liens{display:flex;gap:8px 18px;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <a class="marque" href="https://stratidex.io">StratiDex</a>
+  <a class="langue" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/fr/" hreflang="fr" lang="fr">Français</a>
+</header>
+<div>
+  <h1>Hyperliquid liquidation price calculator</h1>
+  <p class="lead">Pick any of Hyperliquid's 343 markets — crypto, stocks, indices, gold, oil, currencies — and see where a position would be liquidated, with cross or isolated margin. The maximum leverage of every market is refreshed daily; the price is read live.</p>
+</div>
+<main class="outil">
+  <section class="carte" aria-label="Hyperliquid liquidation price calculator">
+    <div>
+      <label for="marche">Market</label>
+      <input type="text" id="marche" list="liste" autocomplete="off" spellcheck="false" placeholder="Type a symbol or a name: BTC, NVDA, gold…" value="BTC">
+      <datalist id="liste"></datalist>
+      <p class="fiche" id="fiche"></p>
+    </div>
+    <div>
+      <span class="etq" id="e-sens">Side</span>
+      <div class="choix" role="group" aria-labelledby="e-sens">
+        <button type="button" class="vert" id="b-long" aria-pressed="true">Long</button>
+        <button type="button" class="rouge" id="b-short" aria-pressed="false">Short</button>
+      </div>
+    </div>
+    <div class="deux">
+      <div><label for="entree">Entry price ($)</label><input type="number" id="entree" inputmode="decimal" min="0" step="any"></div>
+      <div><label for="marge">Margin you put in ($)</label><input type="number" id="marge" inputmode="decimal" min="0" step="any" value="100"></div>
+    </div>
+    <div>
+      <label for="levier">Leverage <span id="e-max"></span></label>
+      <div class="ligne-levier"><input type="range" id="levier-g" min="1" max="40" step="1" value="5" aria-label="Leverage"><input type="number" id="levier" inputmode="numeric" min="1" max="40" step="1" value="5"></div>
+    </div>
+    <div>
+      <span class="etq" id="e-mode">Margin mode</span>
+      <div class="choix" role="group" aria-labelledby="e-mode">
+        <button type="button" id="b-croise" aria-pressed="true">Cross</button>
+        <button type="button" id="b-isole" aria-pressed="false">Isolated</button>
+      </div>
+      <p class="aide" id="a-mode" hidden></p>
+    </div>
+    <div class="deux">
+      <div id="z-compte"><label for="compte">Account value ($)</label><input type="number" id="compte" inputmode="decimal" min="0" step="any" value="100"><p class="aide">With cross margin, the whole account protects the position. Unified account: your total USDC balance.</p></div>
+      <div><label for="cible">Exit price ($)</label><input type="number" id="cible" inputmode="decimal" min="0" step="any" placeholder="optional"></div>
+    </div>
+  </section>
+  <section class="carte" aria-live="polite">
+    <div>
+      <span class="etq">Liquidation price</span>
+      <div class="grand" id="r-liq">—</div>
+      <p class="aide" id="r-liq-aide"></p>
+    </div>
+    <dl>
+      <dt>Distance from entry</dt><dd id="r-dist">—</dd>
+      <dt>Position size</dt><dd id="r-taille">—</dd>
+      <dt>Maintenance margin</dt><dd id="r-maint">—</dd>
+      <dt id="t-pnl" hidden>PnL at the exit price</dt><dd id="r-pnl" hidden>—</dd>
+      <dt id="t-roe" hidden>Return on margin</dt><dd id="r-roe" hidden>—</dd>
+      <dt id="t-fund">Funding per day, at the current rate</dt><dd id="r-fund">—</dd>
+    </dl>
+    <div>
+      <a class="cta" id="cta" href="https://t.me/stratidex_bot?start=s-ghcalc" rel="noopener">Open this trade in Telegram</a>
+      <p class="aide">The same market, side and leverage, prefilled in @stratidex_bot.</p>
+    </div>
+    <p class="aide" id="r-date">Maximum leverage and margin modes of 23 December 2026.</p>
+  </section>
+</main>
+<section class="prose">
+  <h2>How the liquidation price is computed</h2>
+  <p>This calculator applies the formula Hyperliquid publishes in its documentation:</p>
+  <pre>liq_price = price - side * margin_available / position_size / (1 - l * side)</pre>
+  <p>side is 1 for a long and −1 for a short. l is 1 divided by the maintenance leverage. The maintenance margin is half of the initial margin at maximum leverage, so the maintenance leverage is twice the maximum leverage of the market: 80 for a 40x market, 20 for a 10x market.</p>
+  <p>With cross margin, margin_available is the account value minus the maintenance margin required. With isolated margin, it is the isolated margin minus the maintenance margin required.</p>
+  <p>The result is for one position, in the first margin tier of the market. Funding payments and the PnL of other cross positions move the real liquidation price over time.</p>
+  <p><a href="https://hyperliquid.gitbook.io/hyperliquid-docs/trading/liquidations" rel="noopener">Source: Hyperliquid documentation, Liquidations</a></p>
+</section>
+<section>
+  <h2>Questions</h2>
+  <details><summary>How is the liquidation price calculated on Hyperliquid?</summary><p>Hyperliquid liquidates a position when the equity that protects it falls below the maintenance margin, which is half of the initial margin at the maximum leverage of the market. The liquidation price is the entry price minus side × margin available ÷ position size ÷ (1 − l × side), where l is 1 ÷ (2 × maximum leverage).</p></details>
+  <details><summary>Does leverage change the liquidation price with cross margin?</summary><p>No. With cross margin the whole account value protects the position, so the liquidation price depends on the account value and the position size, not on the leverage you set. With isolated margin it does: the margin allocated to the position is its size divided by the leverage.</p></details>
+  <details><summary>What is the maintenance margin of stock and gold perps on Hyperliquid?</summary><p>It follows the same rule as crypto: half of the initial margin at maximum leverage. A market with 10x maximum leverage, like NVDA, has a 5 % maintenance margin; a 20x market has 2.5 %; a 50x market has 1 %. The table on GitHub lists every market.</p></details>
+  <details><summary>Which Hyperliquid markets are isolated-margin only?</summary><p>Some builder-deployed (HIP-3) markets and some recent listings only accept isolated margin. The calculator switches to isolated automatically for them.</p></details>
+</section>
+<footer>
+  <span>Made by StratiDex, the Telegram bot for trading and copy trading on Hyperliquid.</span>
+  <span class="liens"><a href="https://stratidex.io/markets" rel="noopener">All markets</a><a href="https://github.com/stratidex/hyperliquid-long-short-ratio" rel="noopener">Long/short ratio of profitable traders</a><a href="https://github.com/stratidex/hyperliquid-liquidation-calculator" rel="noopener">Source and data</a></span>
+</footer>
+</div>
+<script>
+(function () {
+  var UI = {"long":"Long","short":"Short","max":"max","aucun":"None","aucunAide":"No price move can liquidate this position.","paies":"you pay","recois":"you receive","vivant":"live price","instantane":"price of","isoleSeul":"This market is isolated-margin only.","cats":{"crypto":"crypto","stocks":"stock","indices":"index","commodities":"commodity","forex":"currency","pre-ipo":"pre-IPO"},"lang":"en","src":"ghcalc","data":"data/markets.json","jour":"2026-12-23"};
+  var $ = function (id) { return document.getElementById(id); };
+  var loc = UI.lang === 'fr' ? 'fr-FR' : 'en-US';
+  var M = [], parCle = {}, courant = null, long = true, isole = false, touche = false, vivant = {};
+  function chiffres(p) { if (!(p > 0)) return 2; var e = Math.floor(Math.log10(p)); return Math.max(0, Math.min(8, 4 - e)); }
+  function argent(txt) { return UI.lang === 'fr' ? txt + ' $' : '$' + txt; }
+  function prix(p) { return argent(Number(p).toLocaleString(loc, { minimumFractionDigits: Math.min(2, chiffres(p)), maximumFractionDigits: chiffres(p) })); }
+  function dollars(v) { return (v < 0 ? '−' : '') + argent(Math.abs(v).toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }
+  function pct(x, d) { return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x * 100).toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d }) + ' %'; }
+  function nombre(v) { return Number(v).toLocaleString(loc, { maximumFractionDigits: v >= 100 ? 2 : v >= 1 ? 4 : 6 }); }
+  function etiquette(m) { return m.s + (m.n ? ' — ' + m.n : '') + ' (' + (UI.cats[m.k] || m.k) + ')'; }
+  function trouve(txt) {
+    var q = String(txt || '').trim().toLowerCase(); if (!q) return null;
+    if (parCle[q]) return parCle[q];
+    var tete = q.split(' — ')[0].split(' (')[0].trim(); if (parCle[tete]) return parCle[tete];
+    for (var i = 0; i < M.length; i++) if (M[i].n && M[i].n.toLowerCase() === q) return M[i];
+    for (var j = 0; j < M.length; j++) if (M[j].s.toLowerCase().indexOf(q) === 0 || (M[j].n && M[j].n.toLowerCase().indexOf(q) === 0)) return M[j];
+    return null;
+  }
+  function presse(a, b, premier) { a.setAttribute('aria-pressed', premier ? 'true' : 'false'); b.setAttribute('aria-pressed', premier ? 'false' : 'true'); }
+  function choisis(m) {
+    if (!m) return; var precedent = courant; courant = m;
+    var lv = $('levier'), g = $('levier-g'); lv.max = m.x; g.max = m.x;
+    if (Number(lv.value) > m.x) lv.value = m.x; g.value = lv.value;
+    $('e-max').textContent = '(' + UI.max + ' ' + m.x + 'x)';
+    var seul = m.i === 1; if (seul) isole = true;
+    $('b-croise').disabled = seul; presse($('b-croise'), $('b-isole'), !isole);
+    $('a-mode').hidden = !seul; $('a-mode').textContent = seul ? UI.isoleSeul : '';
+    $('fiche').textContent = etiquette(m) + ' · ' + UI.max + ' ' + m.x + 'x';
+    if (!touche) $('entree').value = vivant[m.c] || m.p;
+    if (precedent !== m) $('cible').value = '';
+    lisPrix(m); calcule();
+  }
+  function lisPrix(m) {
+    // le prix en direct, lu chez Hyperliquid ; sans réponse, le prix du fichier du jour reste
+    var dex = m.c.indexOf(':') > 0 ? m.c.split(':')[0] : null, cle = dex || '';
+    if (vivant['_' + cle]) { note(m); return; }
+    var corps = dex ? { type: 'allMids', dex: dex } : { type: 'allMids' };
+    fetch('https://api.hyperliquid.xyz/info', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return; vivant['_' + cle] = 1;
+        for (var k in d) { var v = Number(d[k]); if (v > 0) vivant[k] = v; }
+        if (courant === m && vivant[m.c] && !touche) { $('entree').value = vivant[m.c]; calcule(); }
+        note(courant);
+      }).catch(function () {});
+  }
+  function note(m) { if (m && vivant[m.c]) $('fiche').textContent = etiquette(m) + ' · ' + UI.max + ' ' + m.x + 'x · ' + UI.vivant + ' ' + prix(vivant[m.c]); }
+  function calcule() {
+    var m = courant; if (!m) return;
+    var P = Number($('entree').value), marge = Number($('marge').value);
+    var lev = Math.max(1, Math.min(m.x, Math.round(Number($('levier').value) || 1)));
+    var compte = Math.max(Number($('compte').value) || 0, marge || 0);
+    $('z-compte').hidden = isole;
+    var lien = 'https://t.me/stratidex_bot?start=t_' + m.c.replace(/:/g, '__').replace(/[^A-Za-z0-9_]/g, '') + '-' + (long ? 'L' : 'S') + '-x' + lev + '-s-' + UI.src;
+    $('cta').href = lien;
+    if (!(P > 0) || !(marge > 0)) { ['r-liq', 'r-dist', 'r-taille', 'r-maint', 'r-fund'].forEach(function (i) { $(i).textContent = '—'; }); $('r-liq-aide').textContent = ''; return; }
+    var N = marge * lev, S = N / P, l = 1 / (2 * m.x), side = long ? 1 : -1;
+    var dispo = (isole ? marge : compte) - N * l;
+    var liq = P - side * dispo / S / (1 - l * side);
+    var sans = long && !(liq > 0);
+    $('r-liq').textContent = sans ? UI.aucun : prix(liq);
+    $('r-liq-aide').textContent = sans ? UI.aucunAide : '';
+    $('r-dist').textContent = sans ? '—' : pct((liq - P) / P, 1);
+    $('r-taille').textContent = dollars(N) + ' · ' + nombre(S) + ' ' + m.s;
+    $('r-maint').textContent = dollars(N * l) + ' · ' + (l * 100).toLocaleString(loc, { maximumFractionDigits: 2 }) + ' %';
+    var Tg = Number($('cible').value), aCible = Tg > 0;
+    ['t-pnl', 'r-pnl', 't-roe', 'r-roe'].forEach(function (i) { $(i).hidden = !aCible; });
+    if (aCible) {
+      var g = side * S * (Tg - P);
+      $('r-pnl').textContent = (g > 0 ? '+' : '') + dollars(g); $('r-pnl').className = g >= 0 ? 'plus' : 'moins';
+      $('r-roe').textContent = pct(g / marge, 1); $('r-roe').className = g >= 0 ? 'plus' : 'moins';
+    }
+    if (m.f === null || m.f === undefined) { $('r-fund').textContent = '—'; }
+    else { var f = -side * N * m.f / 100; $('r-fund').textContent = (f < 0 ? UI.paies : UI.recois) + ' ' + dollars(Math.abs(f)); }
+  }
+  function lie() {
+    $('marche').addEventListener('change', function () { var m = trouve(this.value); if (m) { touche = false; this.value = m.s; choisis(m); } });
+    $('marche').addEventListener('input', function () { var m = parCle[String(this.value).trim().toLowerCase()]; if (m) { touche = false; choisis(m); } });
+    $('marche').addEventListener('focus', function () { this.select(); });
+    $('b-long').addEventListener('click', function () { long = true; presse($('b-long'), $('b-short'), true); calcule(); });
+    $('b-short').addEventListener('click', function () { long = false; presse($('b-long'), $('b-short'), false); calcule(); });
+    $('b-croise').addEventListener('click', function () { if (this.disabled) return; isole = false; presse($('b-croise'), $('b-isole'), true); calcule(); });
+    $('b-isole').addEventListener('click', function () { isole = true; presse($('b-croise'), $('b-isole'), false); calcule(); });
+    $('levier-g').addEventListener('input', function () { $('levier').value = this.value; calcule(); });
+    $('levier').addEventListener('input', function () { $('levier-g').value = this.value; calcule(); });
+    $('levier').addEventListener('change', function () { if (!courant) return; var v = Math.max(1, Math.min(courant.x, Math.round(Number(this.value) || 1))); this.value = v; $('levier-g').value = v; calcule(); });
+    $('entree').addEventListener('input', function () { touche = true; calcule(); });
+    ['marge', 'compte', 'cible'].forEach(function (i) { $(i).addEventListener('input', calcule); });
+  }
+  lie();
+  fetch(UI.data).then(function (r) { return r.json(); }).then(function (d) {
+    M = d.markets || []; var liste = $('liste'), html = '';
+    for (var i = 0; i < M.length; i++) { parCle[M[i].s.toLowerCase()] = parCle[M[i].s.toLowerCase()] || M[i]; parCle[M[i].c.toLowerCase()] = M[i]; html += '<option value="' + M[i].s + '">' + etiquette(M[i]).replace(/</g, '&lt;') + '</option>'; }
+    liste.innerHTML = html;
+    var h = (location.hash || '').replace('#', '').toLowerCase();
+    var depart = parCle[h] || parCle['btc'] || M[0];
+    $('marche').value = depart.s; choisis(depart);
+  }).catch(function () { $('fiche').textContent = '—'; });
+})();
+</script>
+</body>
+</html>
