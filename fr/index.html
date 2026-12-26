@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculateur de prix de liquidation Hyperliquid : crypto, actions, or (347 marchés)</title>
-<meta name="description" content="Calculateur gratuit du prix de liquidation sur Hyperliquid pour les 347 marchés : BTC, ETH, NVDA, TSLA, or, S&amp;P 500. Marge croisée ou isolée, formule officielle, levier maximal du jour.">
+<title>Calculateur de prix de liquidation Hyperliquid : crypto, actions, or (352 marchés)</title>
+<meta name="description" content="Calculateur gratuit du prix de liquidation sur Hyperliquid pour les 352 marchés : BTC, ETH, NVDA, TSLA, or, S&amp;P 500. Marge croisée ou isolée, formule officielle, levier maximal du jour.">
 <link rel="canonical" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/fr/">
 <link rel="alternate" hreflang="en" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/">
 <link rel="alternate" hreflang="fr" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/fr/">
 <link rel="alternate" hreflang="x-default" href="https://stratidex.github.io/hyperliquid-liquidation-calculator/">
 <meta property="og:title" content="Calculateur de prix de liquidation Hyperliquid">
-<meta property="og:description" content="Calculateur gratuit du prix de liquidation sur Hyperliquid pour les 347 marchés : BTC, ETH, NVDA, TSLA, or, S&amp;P 500. Marge croisée ou isolée, formule officielle, levier maximal du jour.">
+<meta property="og:description" content="Calculateur gratuit du prix de liquidation sur Hyperliquid pour les 352 marchés : BTC, ETH, NVDA, TSLA, or, S&amp;P 500. Marge croisée ou isolée, formule officielle, levier maximal du jour.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stratidex.github.io/hyperliquid-liquidation-calculator/fr/">
 <meta name="theme-color" content="#0B0C1A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculateur de prix de liquidation Hyperliquid","url":"https://stratidex.github.io/hyperliquid-liquidation-calculator/fr/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"fr","dateModified":"2026-12-25","description":"Calculateur gratuit du prix de liquidation sur Hyperliquid pour les 347 marchés : BTC, ETH, NVDA, TSLA, or, S&P 500. Marge croisée ou isolée, formule officielle, levier maximal du jour.","author":{"@type":"Organization","name":"StratiDex","url":"https://stratidex.io"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculateur de prix de liquidation Hyperliquid","url":"https://stratidex.github.io/hyperliquid-liquidation-calculator/fr/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"fr","dateModified":"2026-12-26","description":"Calculateur gratuit du prix de liquidation sur Hyperliquid pour les 352 marchés : BTC, ETH, NVDA, TSLA, or, S&P 500. Marge croisée ou isolée, formule officielle, levier maximal du jour.","author":{"@type":"Organization","name":"StratiDex","url":"https://stratidex.io"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment est calculé le prix de liquidation sur Hyperliquid ?","acceptedAnswer":{"@type":"Answer","text":"Hyperliquid liquide une position quand le capital qui la protège passe sous la marge de maintenance, qui vaut la moitié de la marge initiale au levier maximal du marché. Le prix de liquidation est le prix d'entrée moins side × marge disponible ÷ taille de la position ÷ (1 − l × side), où l vaut 1 ÷ (2 × levier maximal)."}},{"@type":"Question","name":"Le levier change-t-il le prix de liquidation en marge croisée ?","acceptedAnswer":{"@type":"Answer","text":"Non. En marge croisée, toute la valeur du compte protège la position : le prix de liquidation dépend de la valeur du compte et de la taille de la position, pas du levier réglé. En marge isolée, oui : la marge allouée à la position est sa taille divisée par le levier."}},{"@type":"Question","name":"Quelle est la marge de maintenance des actions et de l'or sur Hyperliquid ?","acceptedAnswer":{"@type":"Answer","text":"La même règle que pour la crypto : la moitié de la marge initiale au levier maximal. Un marché à 10x de levier maximal, comme NVDA, a une marge de maintenance de 5 % ; un marché à 20x, 2,5 % ; un marché à 50x, 1 %. Le tableau sur GitHub liste tous les marchés."}},{"@type":"Question","name":"Quels marchés d'Hyperliquid n'acceptent que la marge isolée ?","acceptedAnswer":{"@type":"Answer","text":"Certains marchés HIP-3 et certaines cotations récentes n'acceptent que la marge isolée. Le calculateur y passe tout seul."}}]}</script>
 <style>
 :root{--n0:#0B0C1A;--n1:#12142A;--n2:#1A1D38;--bord:rgba(200,208,235,.14);--e1:#ECEFF8;--e2:#B4BAD0;--e3:#7F86A3;--ac:#9FB4F0;--vert:#9BD3BF;--rouge:#E2A3A3;color-scheme:dark}
@@ -77,7 +77,7 @@ footer a,.prose a{color:var(--ac)}
 </header>
 <div>
   <h1>Calculateur de prix de liquidation Hyperliquid</h1>
-  <p class="lead">Choisis l'un des 347 marchés d'Hyperliquid — crypto, actions, indices, or, pétrole, devises — et vois à quel prix une position serait liquidée, en marge croisée ou isolée. Le levier maximal de chaque marché est mis à jour chaque jour ; le prix est lu en direct.</p>
+  <p class="lead">Choisis l'un des 352 marchés d'Hyperliquid — crypto, actions, indices, or, pétrole, devises — et vois à quel prix une position serait liquidée, en marge croisée ou isolée. Le levier maximal de chaque marché est mis à jour chaque jour ; le prix est lu en direct.</p>
 </div>
 <main class="outil">
   <section class="carte" aria-label="Calculateur de prix de liquidation Hyperliquid">
@@ -133,7 +133,7 @@ footer a,.prose a{color:var(--ac)}
       <a class="cta" id="cta" href="https://t.me/stratidex_bot?start=s-ghcalcfr" rel="noopener">Ouvrir ce trade dans Telegram</a>
       <p class="aide">Le même marché, le même sens et le même levier, pré-remplis dans @stratidex_bot.</p>
     </div>
-    <p class="aide" id="r-date">Leviers maximaux et modes de marge du 25 décembre 2026.</p>
+    <p class="aide" id="r-date">Leviers maximaux et modes de marge du 26 décembre 2026.</p>
   </section>
 </main>
 <section class="prose">
@@ -159,7 +159,7 @@ footer a,.prose a{color:var(--ac)}
 </div>
 <script>
 (function () {
-  var UI = {"long":"Achat (long)","short":"Vente (short)","max":"max","aucun":"Aucun","aucunAide":"Aucun mouvement de prix ne peut liquider cette position.","paies":"tu paies","recois":"tu reçois","vivant":"prix en direct","instantane":"prix du","isoleSeul":"Ce marché n'accepte que la marge isolée.","cats":{"crypto":"crypto","stocks":"action","indices":"indice","commodities":"matière première","forex":"devise","pre-ipo":"pré-IPO"},"lang":"fr","src":"ghcalcfr","data":"../data/markets.json","jour":"2026-12-25"};
+  var UI = {"long":"Achat (long)","short":"Vente (short)","max":"max","aucun":"Aucun","aucunAide":"Aucun mouvement de prix ne peut liquider cette position.","paies":"tu paies","recois":"tu reçois","vivant":"prix en direct","instantane":"prix du","isoleSeul":"Ce marché n'accepte que la marge isolée.","cats":{"crypto":"crypto","stocks":"action","indices":"indice","commodities":"matière première","forex":"devise","pre-ipo":"pré-IPO"},"lang":"fr","src":"ghcalcfr","data":"../data/markets.json","jour":"2026-12-26"};
   var $ = function (id) { return document.getElementById(id); };
   var loc = UI.lang === 'fr' ? 'fr-FR' : 'en-US';
   var M = [], parCle = {}, courant = null, long = true, isole = false, touche = false, vivant = {};
