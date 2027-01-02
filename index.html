@@ -130,8 +130,8 @@ footer a,.prose a{color:var(--ac)}
       <dt id="t-fund">Funding per day, at the current rate</dt><dd id="r-fund">—</dd>
     </dl>
     <div>
-      <a class="cta" id="cta" href="https://t.me/stratidex_bot?start=s-ghcalc" rel="noopener">Open this trade in Telegram</a>
-      <p class="aide">The same market, side and leverage, prefilled in @stratidex_bot.</p>
+      <a class="cta" id="cta" href="https://app.stratidex.io/?l=s-ghcalc" rel="noopener">Open this trade on StratiDex</a>
+      <p class="aide">The same market, side and leverage, prefilled, in your browser.</p>
     </div>
     <p class="aide" id="r-date">Maximum leverage and margin modes of 2 January 2027.</p>
   </section>
@@ -153,7 +153,7 @@ footer a,.prose a{color:var(--ac)}
   <details><summary>Which Hyperliquid markets are isolated-margin only?</summary><p>Some builder-deployed (HIP-3) markets and some recent listings only accept isolated margin. The calculator switches to isolated automatically for them.</p></details>
 </section>
 <footer>
-  <span>Made by StratiDex, the Telegram bot for trading and copy trading on Hyperliquid.</span>
+  <span>Made by StratiDex, the trading platform for Hyperliquid: on the web, on your phone and in Telegram.</span>
   <span class="liens"><a href="https://stratidex.io/markets" rel="noopener">All markets</a><a href="https://github.com/stratidex/hyperliquid-long-short-ratio" rel="noopener">Long/short ratio of profitable traders</a><a href="https://github.com/stratidex/hyperliquid-liquidation-calculator" rel="noopener">Source and data</a></span>
 </footer>
 </div>
@@ -213,7 +213,7 @@ footer a,.prose a{color:var(--ac)}
     var lev = Math.max(1, Math.min(m.x, Math.round(Number($('levier').value) || 1)));
     var compte = Math.max(Number($('compte').value) || 0, marge || 0);
     $('z-compte').hidden = isole;
-    var lien = 'https://t.me/stratidex_bot?start=t_' + m.c.replace(/:/g, '__').replace(/[^A-Za-z0-9_]/g, '') + '-' + (long ? 'L' : 'S') + '-x' + lev + '-s-' + UI.src;
+    var lien = 'https://app.stratidex.io/?l=t_' + m.c.replace(/:/g, '__').replace(/[^A-Za-z0-9_]/g, '') + '-' + (long ? 'L' : 'S') + '-x' + lev + '-s-' + UI.src;
     $('cta').href = lien;
     if (!(P > 0) || !(marge > 0)) { ['r-liq', 'r-dist', 'r-taille', 'r-maint', 'r-fund'].forEach(function (i) { $(i).textContent = '—'; }); $('r-liq-aide').textContent = ''; return; }
     var N = marge * lev, S = N / P, l = 1 / (2 * m.x), side = long ? 1 : -1;
